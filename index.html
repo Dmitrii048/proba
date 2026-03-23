@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модуль СОП - Сретенская духовная академия</title>
+    <style>
+        /* Фирменный стиль Сретенской духовной академии */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+        
+        .header {
+            background-color: #3b2826; /* Темный фон из стиля СДА */
+            color: #fff;
+            padding: 25px 0;
+            text-align: center;
+            border-bottom: 5px solid #8b181b; /* Бордовый акцент */
+        }
+
+        .header img {
+            height: 90px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 26px;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 40px 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 4px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #222;
+        }
+
+        .intro-text {
+            font-size: 15px;
+            text-align: justify;
+            margin-bottom: 40px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* Заголовки разделов (синие в оригинале, здесь стилизованы под СДА) */
+        .section-title {
+            color: #8b181b;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+            width: 100%;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .question-description {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* Таблицы опроса */
+        table.survey-matrix {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        table.survey-matrix th {
+            font-weight: normal;
+            color: #333;
+            padding: 12px 5px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        table.survey-matrix td {
+            padding: 12px 5px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        table.survey-matrix tr:hover td {
+            background-color: #fcfcfc;
+        }
+
+        table.survey-matrix td.question-text {
+            text-align: left;
+            width: 50%;
+            padding-right: 20px;
+        }
+
+        table.survey-matrix td.radio-cell, 
+        table.survey-matrix th.radio-header {
+            width: 8%;
+            text-align: center;
+        }
+
+        /* Открытые вопросы (текстовые поля) */
+        .open-question {
+            margin-bottom: 25px;
+        }
+
+        .open-question label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .open-question textarea {
+            width: 100%;
+            height: 70px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-family: inherit;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .open-question textarea:focus {
+            outline: none;
+            border-color: #8b181b;
+        }
+
+        /* Финальный блок */
+        .final-block {
+            border: 1px solid #ccc;
+            padding: 30px;
+            margin-top: 50px;
+            background-color: #fafafa;
+        }
+
+        .final-block label {
+            color: #006400; /* Зеленый цвет как в оригинале ВШЭ */
+            font-size: 18px;
+            text-align: center;
+            display: block;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .final-block textarea {
+            height: 100px;
+        }
+
+        /* Кнопка */
+        .submit-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-submit {
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: #4cae4c;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <!-- Логотип СДА -->
+        <img src="https://sdamp.ru/bitrix/templates/main/img/logo.png" alt="Сретенская духовная академия">
+        <h1>Модуль СОП (Студенческая оценка преподавания)</h1>
+    </header>
+
+    <div class="container">
+        <h2>Анкета 2025/2026 учебного года</h2>
+        
+        <div class="intro-text">
+            <b>Оставьте обратную связь по содержанию учебных курсов, элементов практической подготовки и работе преподавателей в соответствии с указанными характеристиками и вопросами.</b> В тех случаях, когда речь идёт о числовой оценке, каждая характеристика оценивается по 5-балльной шкале, где 1 — характеристика на очень низком уровне, 5 — характеристика на очень высоком уровне. Если Вы не посещали занятия по курсу или не выполняли проект, не видели преподавателя либо не можете оценить конкретную характеристику, отметьте «Затрудняюсь ответить».<br><br>
+            В текстовых полях Вы можете оставить комментарии, указать, что было особенно хорошо и за что следует похвалить преподавателя, курс или проект/практику, а что скорее не удалось и требует улучшения. В последнем поле анкеты можно также оценить и прокомментировать организацию обучения в целом. Конкретизация и развёрнутое мнение показывают преподавателям и руководству, на что именно им стоит обратить внимание. Для наилучшего восприятия Ваших текстов просим Вас составлять их вежливо, чтобы все, кто их прочитает, смогли сделать всё возможное для улучшения образовательного процесса в будущем.<br><br>
+            Мы рекомендуем Вам соблюдать ряд технических требований: заполнение формы в течение 2-х часов с момента входа в личный кабинет, использование надежного Интернет-соединения, открытие только одной вкладки в браузере с анкетой СОП. Обратите внимание, что ответы сохранятся только после нажатия кнопки «Завершить», разрыв сессии и открытие новой приведут к необходимости заполнять анкету заново. Указанные особенности позволяют обеспечить принципиальную анонимность Ваших ответов.
+        </div>
+
+        <form>
+
+            <!-- ========================================================== -->
+            <!-- БЛОК 1: ОЦЕНКА УЧЕБНОГО КУРСА -->
+            <!-- ========================================================== -->
+            <div class="section-title">[Название дисциплины]</div>
+            
+            <div class="question-description">Отметьте, пожалуйста, насколько Вы согласны со следующими высказываниями о своем опыте обучения по данному учебному курсу, по шкале от 1 до 5, где 1 - совершенно не согласен(-на), 5 - полностью согласен(-на).</div>
+            
+            <table class="survey-matrix">
+                <thead>
+                    <tr>
+                        <th class="question-text"></th>
+                        <th class="radio-header">1</th>
+                        <th class="radio-header">2</th>
+                        <th class="radio-header">3</th>
+                        <th class="radio-header">4</th>
+                        <th class="radio-header">5</th>
+                        <th class="radio-header">Затрудняюсь ответить</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="question-text">Мне <b>интересно</b> изучать данный учебный курс</td>
+                        <td class="radio-cell"><input type="radio" name="c1_1" value="1"></td><td class="radio-cell"><input type="radio" name="c1_1" value="2"></td><td class="radio-cell"><input type="radio" name="c1_1" value="3"></td><td class="radio-cell"><input type="radio" name="c1_1" value="4"></td><td class="radio-cell"><input type="radio" name="c1_1" value="5"></td><td class="radio-cell"><input type="radio" name="c1_1" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Содержание этого курса показалось мне <b>новым, не пересекающимся с изученным мной ранее</b></td>
+                        <td class="radio-cell"><input type="radio" name="c1_2" value="1"></td><td class="radio-cell"><input type="radio" name="c1_2" value="2"></td><td class="radio-cell"><input type="radio" name="c1_2" value="3"></td><td class="radio-cell"><input type="radio" name="c1_2" value="4"></td><td class="radio-cell"><input type="radio" name="c1_2" value="5"></td><td class="radio-cell"><input type="radio" name="c1_2" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Я <b>понимаю, для чего</b> изучаю данный учебный курс и <b>как он мне может пригодиться</b> в будущем</td>
+                        <td class="radio-cell"><input type="radio" name="c1_3" value="1"></td><td class="radio-cell"><input type="radio" name="c1_3" value="2"></td><td class="radio-cell"><input type="radio" name="c1_3" value="3"></td><td class="radio-cell"><input type="radio" name="c1_3" value="4"></td><td class="radio-cell"><input type="radio" name="c1_3" value="5"></td><td class="radio-cell"><input type="radio" name="c1_3" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Мне <b>сложно</b> изучать данный учебный курс</td>
+                        <td class="radio-cell"><input type="radio" name="c1_4" value="1"></td><td class="radio-cell"><input type="radio" name="c1_4" value="2"></td><td class="radio-cell"><input type="radio" name="c1_4" value="3"></td><td class="radio-cell"><input type="radio" name="c1_4" value="4"></td><td class="radio-cell"><input type="radio" name="c1_4" value="5"></td><td class="radio-cell"><input type="radio" name="c1_4" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="question-description">Пожалуйста, оцените интенсивность своего участия в форматах освоения учебного материала по данному учебному курсу (посещаемость занятий либо просмотр их в записи). Если Вы не участвовали в отдельных форматах (или они не были предусмотрены в рамках курса), отметьте "Не посещал данный вид занятий"</div>
+
+            <table class="survey-matrix">
+                <thead>
+                    <tr>
+                        <th class="question-text"></th>
+                        <th class="radio-header">1%-20%</th>
+                        <th class="radio-header">21%-40%</th>
+                        <th class="radio-header">41%-60%</th>
+                        <th class="radio-header">61%-80%</th>
+                        <th class="radio-header">81%-100%</th>
+                        <th class="radio-header">Не посещал данный вид занятий</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="question-text">Лекции</td>
+                        <td class="radio-cell"><input type="radio" name="c1_5" value="1"></td><td class="radio-cell"><input type="radio" name="c1_5" value="2"></td><td class="radio-cell"><input type="radio" name="c1_5" value="3"></td><td class="radio-cell"><input type="radio" name="c1_5" value="4"></td><td class="radio-cell"><input type="radio" name="c1_5" value="5"></td><td class="radio-cell"><input type="radio" name="c1_5" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Семинары и практические занятия</td>
+                        <td class="radio-cell"><input type="radio" name="c1_6" value="1"></td><td class="radio-cell"><input type="radio" name="c1_6" value="2"></td><td class="radio-cell"><input type="radio" name="c1_6" value="3"></td><td class="radio-cell"><input type="radio" name="c1_6" value="4"></td><td class="radio-cell"><input type="radio" name="c1_6" value="5"></td><td class="radio-cell"><input type="radio" name="c1_6" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="open-question">
+                <label>Что показалось Вам <u>полезным</u> в содержании и организации данного курса <i>(эффективные подходы, интересные темы, формы контроля, значимость для определенных практических задач и т.д.)</i></label>
+                <textarea></textarea>
+            </div>
+            <div class="open-question">
+                <label>Что бы Вы предложили <u>изменить</u> в содержании и организации данного курса <i>(чего не хватило, что показалось лишним или неэффективным и т.д.)</i></label>
+                <textarea></textarea>
+            </div>
+
+
+            <!-- ========================================================== -->
+            <!-- БЛОК 2: ОЦЕНКА ПРЕПОДАВАТЕЛЯ -->
+            <!-- ========================================================== -->
+            <div class="section-title">[Название дисциплины],<br> Преподавание,[Фамилия Имя Отчество преподавателя]</div>
+            
+            <table class="survey-matrix">
+                <thead>
+                    <tr>
+                        <th class="question-text"></th>
+                        <th class="radio-header">1</th>
+                        <th class="radio-header">2</th>
+                        <th class="radio-header">3</th>
+                        <th class="radio-header">4</th>
+                        <th class="radio-header">5</th>
+                        <th class="radio-header">Затрудняюсь ответить</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="question-text" title="Насколько вам понятны требования преподавателя по освоению курса – на занятиях, при выполнении самостоятельных заданий, при выставлении оценок и так далее?">Ясность требований, предъявляемых к студентам</td>
+                        <td class="radio-cell"><input type="radio" name="t1_1" value="1"></td><td class="radio-cell"><input type="radio" name="t1_1" value="2"></td><td class="radio-cell"><input type="radio" name="t1_1" value="3"></td><td class="radio-cell"><input type="radio" name="t1_1" value="4"></td><td class="radio-cell"><input type="radio" name="t1_1" value="5"></td><td class="radio-cell"><input type="radio" name="t1_1" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text" title="Насколько содержание занятий вам понятно, систематизировано и соответствует заявленным темам курса?">Ясность и последовательность изложения материала</td>
+                        <td class="radio-cell"><input type="radio" name="t1_2" value="1"></td><td class="radio-cell"><input type="radio" name="t1_2" value="2"></td><td class="radio-cell"><input type="radio" name="t1_2" value="3"></td><td class="radio-cell"><input type="radio" name="t1_2" value="4"></td><td class="radio-cell"><input type="radio" name="t1_2" value="5"></td><td class="radio-cell"><input type="radio" name="t1_2" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text" title="Насколько преподаватель открыт ко взаимодействию со студентами на занятиях, в том числе для обсуждения вопросов с их стороны?">Контакт преподавателя с аудиторией</td>
+                        <td class="radio-cell"><input type="radio" name="t1_3" value="1"></td><td class="radio-cell"><input type="radio" name="t1_3" value="2"></td><td class="radio-cell"><input type="radio" name="t1_3" value="3"></td><td class="radio-cell"><input type="radio" name="t1_3" value="4"></td><td class="radio-cell"><input type="radio" name="t1_3" value="5"></td><td class="radio-cell"><input type="radio" name="t1_3" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text" title="Насколько преподаватель открыт к общению со студентами вне занятий, в том числе для обсуждения вопросов с их стороны?">Возможность внеаудиторного общения по учебным и научным вопросам</td>
+                        <td class="radio-cell"><input type="radio" name="t1_4" value="1"></td><td class="radio-cell"><input type="radio" name="t1_4" value="2"></td><td class="radio-cell"><input type="radio" name="t1_4" value="3"></td><td class="radio-cell"><input type="radio" name="t1_4" value="4"></td><td class="radio-cell"><input type="radio" name="t1_4" value="5"></td><td class="radio-cell"><input type="radio" name="t1_4" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="open-question">
+                <label>Что Вам <u>нравится</u> в работе данного преподавателя <i>(успешные практики и форматы, стиль взаимодействия и др.)</i></label>
+                <textarea></textarea>
+            </div>
+            <div class="open-question">
+                <label>Что бы Вы предложили <u>изменить</u> в работе данного преподавателя <i>(чего не хватает, что кажется лишним и т.д.)</i></label>
+                <textarea></textarea>
+            </div>
+
+
+            <!-- ========================================================== -->
+            <!-- БЛОК 3: ОЦЕНКА УЧЕБНОГО АССИСТЕНТА -->
+            <!-- ========================================================== -->
+            <div class="section-title">[Название дисциплины],<br> Работа учебного ассистента, [Фамилия Имя Отчество ассистента]</div>
+            
+            <table class="survey-matrix">
+                <thead>
+                    <tr>
+                        <th class="question-text"></th>
+                        <th class="radio-header">1</th>
+                        <th class="radio-header">2</th>
+                        <th class="radio-header">3</th>
+                        <th class="radio-header">4</th>
+                        <th class="radio-header">5</th>
+                        <th class="radio-header">Затрудняюсь ответить</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="question-text">Качество коммуникации со студентами по разъяснению материала учебного курса</td>
+                        <td class="radio-cell"><input type="radio" name="ta_1" value="1"></td><td class="radio-cell"><input type="radio" name="ta_1" value="2"></td><td class="radio-cell"><input type="radio" name="ta_1" value="3"></td><td class="radio-cell"><input type="radio" name="ta_1" value="4"></td><td class="radio-cell"><input type="radio" name="ta_1" value="5"></td><td class="radio-cell"><input type="radio" name="ta_1" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Своевременность и аккуратность проверки заданий, выполненных студентами</td>
+                        <td class="radio-cell"><input type="radio" name="ta_2" value="1"></td><td class="radio-cell"><input type="radio" name="ta_2" value="2"></td><td class="radio-cell"><input type="radio" name="ta_2" value="3"></td><td class="radio-cell"><input type="radio" name="ta_2" value="4"></td><td class="radio-cell"><input type="radio" name="ta_2" value="5"></td><td class="radio-cell"><input type="radio" name="ta_2" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Общее впечатление от работы учебного ассистента</td>
+                        <td class="radio-cell"><input type="radio" name="ta_3" value="1"></td><td class="radio-cell"><input type="radio" name="ta_3" value="2"></td><td class="radio-cell"><input type="radio" name="ta_3" value="3"></td><td class="radio-cell"><input type="radio" name="ta_3" value="4"></td><td class="radio-cell"><input type="radio" name="ta_3" value="5"></td><td class="radio-cell"><input type="radio" name="ta_3" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="open-question">
+                <label>Комментарии и предложения по работе данного учебного ассистента</label>
+                <textarea></textarea>
+            </div>
+
+
+            <!-- ========================================================== -->
+            <!-- БЛОК 4: КОММЕНТАРИИ ПО КУРСУ -->
+            <!-- ========================================================== -->
+            <div class="section-title">[Название дисциплины],<br> Комментарии по текущему процессу преподавания</div>
+            <div class="open-question">
+                <label>Замечания и предложения по данному учебному курсу или работе его преподавателей.<br> ВНИМАНИЕ: если Вы пишете о конкретном преподавателе, <u>указывайте его имя</u>, иначе будет непонятно, о ком идет речь</label>
+                <textarea></textarea>
+            </div>
+
+
+            <!-- ========================================================== -->
+            <!-- БЛОК 5: ОЦЕНКА ПРОГРАММЫ И ПРОЦЕССОВ (БЛОК "0") -->
+            <!-- ========================================================== -->
+            <div class="section-title">⁰ Студенческая оценка качества управления образовательными программами,<br> Оценка образовательной программы и университетских процессов</div>
+            
+            <div class="question-description">Ответьте, пожалуйста, на несколько вопросов о процессе Вашего обучения. Просим Вас быть максимально объективными: ваши оценки помогут в развитии образовательной программы и улучшении административных процессов.<br>Будем очень благодарны за развернутые текстовые комментарии с пояснением Ваших оценок - чем больше аргументов, тем проще университету использовать их в работе.</div>
+            <div class="question-description">Оцените общее впечатление от вашей образовательной программы. Для этого отметьте степень согласия с высказываниями по шкале от 1 до 5, где 1 - полное несогласие, 5 - полное согласие.</div>
+
+            <table class="survey-matrix">
+                <thead>
+                    <tr>
+                        <th class="question-text"></th>
+                        <th class="radio-header">1</th>
+                        <th class="radio-header">2</th>
+                        <th class="radio-header">3</th>
+                        <th class="radio-header">4</th>
+                        <th class="radio-header">5</th>
+                        <th class="radio-header">Затрудняюсь ответить</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="question-text">Методическое устройство образовательной программы <b>хорошо согласовано</b>: курсы логично follow друг за другом, нет излишних повторений материала, понятно, какие компетенции и зачем мы осваиваем</td>
+                        <td class="radio-cell"><input type="radio" name="p_1" value="1"></td><td class="radio-cell"><input type="radio" name="p_1" value="2"></td><td class="radio-cell"><input type="radio" name="p_1" value="3"></td><td class="radio-cell"><input type="radio" name="p_1" value="4"></td><td class="radio-cell"><input type="radio" name="p_1" value="5"></td><td class="radio-cell"><input type="radio" name="p_1" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Я <b>понимаю, как использовать в работе и карьере</b> приобретаемые в ходе обучения на образовательной программе знания и навыки</td>
+                        <td class="radio-cell"><input type="radio" name="p_2" value="1"></td><td class="radio-cell"><input type="radio" name="p_2" value="2"></td><td class="radio-cell"><input type="radio" name="p_2" value="3"></td><td class="radio-cell"><input type="radio" name="p_2" value="4"></td><td class="radio-cell"><input type="radio" name="p_2" value="5"></td><td class="radio-cell"><input type="radio" name="p_2" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Обучение по образовательной программе включает изучение и обоснованное использование технологий <b>искусственного интеллекта</b> (ИИ)</td>
+                        <td class="radio-cell"><input type="radio" name="p_3" value="1"></td><td class="radio-cell"><input type="radio" name="p_3" value="2"></td><td class="radio-cell"><input type="radio" name="p_3" value="3"></td><td class="radio-cell"><input type="radio" name="p_3" value="4"></td><td class="radio-cell"><input type="radio" name="p_3" value="5"></td><td class="radio-cell"><input type="radio" name="p_3" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Я бы <b>порекомендовал(а) новым абитуриентам</b> поступать на свою образовательную программу</td>
+                        <td class="radio-cell"><input type="radio" name="p_4" value="1"></td><td class="radio-cell"><input type="radio" name="p_4" value="2"></td><td class="radio-cell"><input type="radio" name="p_4" value="3"></td><td class="radio-cell"><input type="radio" name="p_4" value="4"></td><td class="radio-cell"><input type="radio" name="p_4" value="5"></td><td class="radio-cell"><input type="radio" name="p_4" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="open-question">
+                <label>Что бы Вы отметили в качестве <u>конкурентных преимуществ, положительных сторон</u> в устройстве и содержании образовательной программы в целом <i>(в контексте вопросов выше и не только)</i></label>
+                <textarea></textarea>
+            </div>
+            <div class="open-question">
+                <label>Что бы Вы предложили <u>изменить</u> в устройстве и содержании образовательной программы в целом <i>(в контексте вопросов выше и не только)</i></label>
+                <textarea></textarea>
+            </div>
+
+            <div class="question-description">Оцените, насколько вы удовлетворены организацией процессов на Вашей образовательной программе за последние несколько месяцев. Используйте перечисленные ниже критерии и шкалу от 1 до 5, где 1 - совершенно не удовлетворён(а), 5 - полностью удовлетворён(а).</div>
+
+            <table class="survey-matrix">
+                <thead>
+                    <tr>
+                        <th class="question-text"></th>
+                        <th class="radio-header">1</th>
+                        <th class="radio-header">2</th>
+                        <th class="radio-header">3</th>
+                        <th class="radio-header">4</th>
+                        <th class="radio-header">5</th>
+                        <th class="radio-header">Затрудняюсь ответить</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="question-text">Доступность учебного офиса программы для <b>коммуникации по административным вопросам</b> организации учебного процесса</td>
+                        <td class="radio-cell"><input type="radio" name="a_1" value="1"></td><td class="radio-cell"><input type="radio" name="a_1" value="2"></td><td class="radio-cell"><input type="radio" name="a_1" value="3"></td><td class="radio-cell"><input type="radio" name="a_1" value="4"></td><td class="radio-cell"><input type="radio" name="a_1" value="5"></td><td class="radio-cell"><input type="radio" name="a_1" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Доступность руководства программы для <b>коммуникации по академическим вопросам</b> содержания учебного процесса</td>
+                        <td class="radio-cell"><input type="radio" name="a_2" value="1"></td><td class="radio-cell"><input type="radio" name="a_2" value="2"></td><td class="radio-cell"><input type="radio" name="a_2" value="3"></td><td class="radio-cell"><input type="radio" name="a_2" value="4"></td><td class="radio-cell"><input type="radio" name="a_2" value="5"></td><td class="radio-cell"><input type="radio" name="a_2" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Полное и своевременное <b>информирование о ключевых аспектах организации образовательного процесса</b> (расписание занятий, экзаменов и пересдач, правила и сроки кампаний по выбору дисциплин, сдачи курсовых и выпускных квалификационных работ, и т.п.)</td>
+                        <td class="radio-cell"><input type="radio" name="a_3" value="1"></td><td class="radio-cell"><input type="radio" name="a_3" value="2"></td><td class="radio-cell"><input type="radio" name="a_3" value="3"></td><td class="radio-cell"><input type="radio" name="a_3" value="4"></td><td class="radio-cell"><input type="radio" name="a_3" value="5"></td><td class="radio-cell"><input type="radio" name="a_3" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Полное и своевременное <b>информирование о дополнительных аспектах</b> пребывания в университете (академическая мобильность, дополнительные стипендии, организуемые мероприятия и т.д.)</td>
+                        <td class="radio-cell"><input type="radio" name="a_4" value="1"></td><td class="radio-cell"><input type="radio" name="a_4" value="2"></td><td class="radio-cell"><input type="radio" name="a_4" value="3"></td><td class="radio-cell"><input type="radio" name="a_4" value="4"></td><td class="radio-cell"><input type="radio" name="a_4" value="5"></td><td class="radio-cell"><input type="radio" name="a_4" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Вежливость и <b>доброжелательность академического руководителя</b> и/или соруководителей программы при взаимодействии со студентами</td>
+                        <td class="radio-cell"><input type="radio" name="a_5" value="1"></td><td class="radio-cell"><input type="radio" name="a_5" value="2"></td><td class="radio-cell"><input type="radio" name="a_5" value="3"></td><td class="radio-cell"><input type="radio" name="a_5" value="4"></td><td class="radio-cell"><input type="radio" name="a_5" value="5"></td><td class="radio-cell"><input type="radio" name="a_5" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Вежливость и <b>доброжелательность учебного офиса</b> программы при взаимодействии со студентами</td>
+                        <td class="radio-cell"><input type="radio" name="a_6" value="1"></td><td class="radio-cell"><input type="radio" name="a_6" value="2"></td><td class="radio-cell"><input type="radio" name="a_6" value="3"></td><td class="radio-cell"><input type="radio" name="a_6" value="4"></td><td class="radio-cell"><input type="radio" name="a_6" value="5"></td><td class="radio-cell"><input type="radio" name="a_6" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Конструктивная реакция на запросы по <b>формированию индивидуального учебного плана</b> (включение и исключение курсов, проектов и др.)</td>
+                        <td class="radio-cell"><input type="radio" name="a_7" value="1"></td><td class="radio-cell"><input type="radio" name="a_7" value="2"></td><td class="radio-cell"><input type="radio" name="a_7" value="3"></td><td class="radio-cell"><input type="radio" name="a_7" value="4"></td><td class="radio-cell"><input type="radio" name="a_7" value="5"></td><td class="radio-cell"><input type="radio" name="a_7" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Конструктивная реакция на запросы по <b>проблемам взаимодействия с преподавателями</b> (обработка апелляций, решение проблем по некорректному оцениванию или изменению программ дисциплин, медиация межличностных конфликтов)</td>
+                        <td class="radio-cell"><input type="radio" name="a_8" value="1"></td><td class="radio-cell"><input type="radio" name="a_8" value="2"></td><td class="radio-cell"><input type="radio" name="a_8" value="3"></td><td class="radio-cell"><input type="radio" name="a_8" value="4"></td><td class="radio-cell"><input type="radio" name="a_8" value="5"></td><td class="radio-cell"><input type="radio" name="a_8" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Ответственная <b>работа с обратной связью от студентов</b> по содержанию образовательной программы и организации процессов на ней (регулярные встречи или онлайн-общение для сбора обратной связи или её уточнения, очное или заочное информирование о дальнейшем применении собранной обратной связи)</td>
+                        <td class="radio-cell"><input type="radio" name="a_9" value="1"></td><td class="radio-cell"><input type="radio" name="a_9" value="2"></td><td class="radio-cell"><input type="radio" name="a_9" value="3"></td><td class="radio-cell"><input type="radio" name="a_9" value="4"></td><td class="radio-cell"><input type="radio" name="a_9" value="5"></td><td class="radio-cell"><input type="radio" name="a_9" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="open-question">
+                <label>Уточните, пожалуйста, что показалось вам <u>эффективным и полезным</u> в <u>организации процессов</u> на образовательной программе <i>(в том числе по критериям, указанным выше)</i></label>
+                <textarea></textarea>
+            </div>
+            <div class="open-question">
+                <label>Уточните, пожалуйста, что бы Вы предложили <u>изменить</u> в <u>организации процессов</u> на образовательной программе <i>(чего не хватило, что показалось лишним или неэффективным и т.д., в том числе по критериям, указанным выше)</i></label>
+                <textarea></textarea>
+            </div>
+
+            <div class="question-description">Важной частью учебного процесса является расписание занятий. Отметьте, пожалуйста, в какой степени приведённые ниже характеристики расписания характерны для вашего обучения в последние несколько месяцев. Используйте шкалу от 1 до 5, где 1 - совсем не характерны, 5 - очень характерны.</div>
+
+            <table class="survey-matrix">
+                <thead>
+                    <tr>
+                        <th class="question-text"></th>
+                        <th class="radio-header">1</th><th class="radio-header">2</th><th class="radio-header">3</th><th class="radio-header">4</th><th class="radio-header">5</th><th class="radio-header">Затрудняюсь ответить</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="question-text"><b>Стабильность</b> расписания занятий (практически отсутствуют внезапные переносы, расписание известно заранее и не меняется)</td>
+                        <td class="radio-cell"><input type="radio" name="r_1" value="1"></td><td class="radio-cell"><input type="radio" name="r_1" value="2"></td><td class="radio-cell"><input type="radio" name="r_1" value="3"></td><td class="radio-cell"><input type="radio" name="r_1" value="4"></td><td class="radio-cell"><input type="radio" name="r_1" value="5"></td><td class="radio-cell"><input type="radio" name="r_1" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Наличие <b>устойчивого и достоверного информационного канала</b> с расписанием (в любой момент времени можно узнать об актуальном расписании занятий и об изменениях в нём, не опасаясь получить неверную информацию)</td>
+                        <td class="radio-cell"><input type="radio" name="r_2" value="1"></td><td class="radio-cell"><input type="radio" name="r_2" value="2"></td><td class="radio-cell"><input type="radio" name="r_2" value="3"></td><td class="radio-cell"><input type="radio" name="r_2" value="4"></td><td class="radio-cell"><input type="radio" name="r_2" value="5"></td><td class="radio-cell"><input type="radio" name="r_2" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="open-question">
+                <label>Замечания и предложения по организации расписания занятий</label>
+                <textarea></textarea>
+            </div>
+
+            <div class="question-description">Важно следить за общим уровнем учебной нагрузки студентов, чтобы учитывать его в текущих реалиях и при планировании работы на будущее. Отметьте, пожалуйста, в какой степени приведённые ниже характеристики учебной нагрузки характерны для вашего обучения в последние несколько месяцев. Используйте шкалу от 1 до 5, где 1 - совсем не характерны, 5 - очень характерны.</div>
+
+            <table class="survey-matrix">
+                <thead>
+                    <tr>
+                        <th class="question-text"></th>
+                        <th class="radio-header">1</th><th class="radio-header">2</th><th class="radio-header">3</th><th class="radio-header">4</th><th class="radio-header">5</th><th class="radio-header">Затрудняюсь ответить</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="question-text"><b>Равномерность</b> распределения учебной нагрузки (как правило, нет или практически нет периодов, которые очень сильно отличаются от других по необходимым на учёбу затратам времени)</td>
+                        <td class="radio-cell"><input type="radio" name="n_1" value="1"></td><td class="radio-cell"><input type="radio" name="n_1" value="2"></td><td class="radio-cell"><input type="radio" name="n_1" value="3"></td><td class="radio-cell"><input type="radio" name="n_1" value="4"></td><td class="radio-cell"><input type="radio" name="n_1" value="5"></td><td class="radio-cell"><input type="radio" name="n_1" value="0"></td>
+                    </tr>
+                    <tr>
+                        <td class="question-text">Общая <b>интенсивность</b> учебной нагрузки (она занимает подавляющую часть времени)</td>
+                        <td class="radio-cell"><input type="radio" name="n_2" value="1"></td><td class="radio-cell"><input type="radio" name="n_2" value="2"></td><td class="radio-cell"><input type="radio" name="n_2" value="3"></td><td class="radio-cell"><input type="radio" name="n_2" value="4"></td><td class="radio-cell"><input type="radio" name="n_2" value="5"></td><td class="radio-cell"><input type="radio" name="n_2" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="open-question">
+                <label>Замечания и предложения по распределению учебной нагрузки</label>
+                <textarea></textarea>
+            </div>
+
+            <div class="question-description">Некоторые важные характеристики образовательного процесса в значительной степени связаны не с уровнем программы, а с уровнем факультета, кампуса или всего университета.<br>Оцените, пожалуйста, следующие характеристики организации учебного процесса за последние месяцы по шкале от 1 до 5, где 1 - совершенно не удовлетворен(а), 5 - полностью удовлетворен(а).</div>
+
+            <table class="survey-matrix">
+                <thead>
+                    <tr>
+                        <th class="question-text"></th>
+                        <th class="radio-header">1</th><th class="radio-header">2</th><th class="radio-header">3</th><th class="radio-header">4</th><th class="radio-header">5</th><th class="radio-header">Затрудняюсь ответить</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="question-text">Реакция на <b>запросы по документам</b> (справки, печати и др.)</td>
+                        <td class="radio-cell"><input type="radio" name="doc_1" value="1"></td><td class="radio-cell"><input type="radio" name="doc_1" value="2"></td><td class="radio-cell"><input type="radio" name="doc_1" value="3"></td><td class="radio-cell"><input type="radio" name="doc_1" value="4"></td><td class="radio-cell"><input type="radio" name="doc_1" value="5"></td><td class="radio-cell"><input type="radio" name="doc_1" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="open-question">
+                <label>Замечания и предложения по работе с документами (справками, печатями и др.)</label>
+                <textarea></textarea>
+            </div>
+
+            <table class="survey-matrix">
+                <tbody>
+                    <tr>
+                        <td class="question-text">Общая организация <b>систем работы с элементами практической подготовки</b> (проекты, практики, курсовые/ВКР и др.)</td>
+                        <td class="radio-cell"><input type="radio" name="prac_1" value="1"></td><td class="radio-cell"><input type="radio" name="prac_1" value="2"></td><td class="radio-cell"><input type="radio" name="prac_1" value="3"></td><td class="radio-cell"><input type="radio" name="prac_1" value="4"></td><td class="radio-cell"><input type="radio" name="prac_1" value="5"></td><td class="radio-cell"><input type="radio" name="prac_1" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="open-question">
+                <label>Замечания и предложения по организации работы с элементами практической подготовки<br> ВНИМАНИЕ: если Вы пишете про работу той или иной информационной системы или платформы, где Вы с Вашими однокурсниками выбираете научных руководителей или темы работ и проектов, <u>указывайте в комментарии название этой системы</u></label>
+                <textarea></textarea>
+            </div>
+
+            <table class="survey-matrix">
+                <tbody>
+                    <tr>
+                        <td class="question-text">Общая организация <b>систем выбора учебных курсов</b></td>
+                        <td class="radio-cell"><input type="radio" name="sel_1" value="1"></td><td class="radio-cell"><input type="radio" name="sel_1" value="2"></td><td class="radio-cell"><input type="radio" name="sel_1" value="3"></td><td class="radio-cell"><input type="radio" name="sel_1" value="4"></td><td class="radio-cell"><input type="radio" name="sel_1" value="5"></td><td class="radio-cell"><input type="radio" name="sel_1" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="open-question">
+                <label>Замечания и предложения по организации кампаний выбора учебных курсов<br> ВНИМАНИЕ: если Вы пишете про работу той или иной информационной системы или платформы, где Вы с Вашими однокурсниками выбираете учебные дисциплины и/или группы по ним, <u>указывайте в комментарии название этой системы</u></label>
+                <textarea></textarea>
+            </div>
+
+            <div class="question-description">Для того, чтобы у университета было наиболее полное понимание Ваших ответов, касающихся выбора курсов, отметьте, пожалуйста, степень согласия с высказыванием ниже по шкале от 1 до 5, где 1 - полное несогласие, 5 - полное согласие.</div>
+
+            <table class="survey-matrix">
+                <tbody>
+                    <tr>
+                        <td class="question-text">Учебные курсы и/или группы по ним (в тех случаях, где есть несколько групп) <b>были выбраны мной самостоятельно</b>, а не назначены мне руководством образовательной программы или учебным офисом в директивном порядке</td>
+                        <td class="radio-cell"><input type="radio" name="sel_2" value="1"></td><td class="radio-cell"><input type="radio" name="sel_2" value="2"></td><td class="radio-cell"><input type="radio" name="sel_2" value="3"></td><td class="radio-cell"><input type="radio" name="sel_2" value="4"></td><td class="radio-cell"><input type="radio" name="sel_2" value="5"></td><td class="radio-cell"><input type="radio" name="sel_2" value="0"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <!-- ========================================================== -->
+            <!-- БЛОК 6: КОММЕНТАРИИ О СОТРУДНИКАХ -->
+            <!-- ========================================================== -->
+            <div class="section-title">⁰ Студенческая оценка качества управления образовательными программами,<br> Комментарии по работе сотрудников университета</div>
+            
+            <div class="question-description">Будем Вам очень благодарны за развернутую обратную связь по работе конкретных административных сотрудников всех уровней (образовательная программа, факультет, университет), с работой которых по сопровождению образовательного процесса или иных сторон жизни университета Вы сталкивались за последние месяцы. Обратите внимание: здесь речь идет об <b>административном</b> сопровождении работы университета и <b>управлении</b> им. Не надо указывать в этих полях работу преподавателей по конкретным учебным курсам: это есть в основной части анкеты СОП.<br>При описании работы определённого сотрудника, пожалуйста, <u><b>не забудьте указать его/ее ФИО</b></u>.</div>
+
+            <div class="open-question">
+                <label>Что именно и в работе каких сотрудников, с которыми Вы взаимодействовали, <u>понравилось</u> Вам <i>(компетенции, стиль взаимодействия и др.)</i></label>
+                <textarea></textarea>
+            </div>
+            <div class="open-question">
+                <label>Что именно и в работе каких сотрудников, с которыми Вы взаимодействовали, Вы предложили бы <u>изменить</u> <i>(чего не хватает, что кажется лишним и т.д.)</i></label>
+                <textarea></textarea>
+            </div>
+
+
+            <!-- ========================================================== -->
+            <!-- ФИНАЛЬНЫЙ БЛОК -->
+            <!-- ========================================================== -->
+            <div class="final-block">
+                <label>Замечания и предложения относительно организации учебного процесса в целом</label>
+                <textarea style="width: 100%; border: 1px solid #ccc; border-radius: 3px; padding: 10px;"></textarea>
+            </div>
+
+            <div class="submit-container">
+                <button type="submit" class="btn-submit" onclick="event.preventDefault(); alert('Отлично! Анкета заполнена.');">Завершить</button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>
